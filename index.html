@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-KTP // CYBERPUNK GENERATOR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #0a0a12;
+            background-image: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+        }
+
+        .cyber-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Neon Glow Effects */
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4), inset 0 0 15px rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.7);
+        }
+
+        .neon-text-magenta {
+            text-shadow: 0 0 8px rgba(236, 72, 153, 0.8);
+        }
+
+        /* Floating Animation for Cartoon Logo */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animated-logo {
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px #06b6d4);
+        }
+
+        /* Glitch Animation for Buttons */
+        .btn-cyber {
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .btn-cyber:hover {
+            background: #ec4899;
+            box-shadow: 0 0 20px #ec4899, 0 0 40px #6366f1;
+            text-shadow: 0 0 5px #fff;
+        }
+        .btn-cyber::after {
+            content: '---';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #06b6d4;
+            bottom: 0;
+            left: -100%;
+            transition: all 0.3s ease;
+        }
+        .btn-cyber:hover::after {
+            left: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col justify-between p-4 md:p-8">
+
+    <!-- HEADER / TOP BAR -->
+    <header class="w-full max-w-6xl mx-auto flex justify-between items-center bg-slate-900/60 p-4 rounded-xl neon-border-cyan backdrop-blur-md mb-8">
+        <div class="flex items-center gap-4">
+            <!-- Animated Cartoon KTP Logo -->
+            <div class="animated-logo bg-cyan-500/20 p-2 rounded-lg border border-cyan-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.418.835 2.83 2H8.17a2.046 2.046 0 012.83-2z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="cyber-font text-2xl font-black tracking-widest text-cyan-400">NEO-KTP <span class="text-pink-500">v1.0</span></h1>
+                <p class="text-xs tracking-wider text-slate-400 uppercase">Identity Matrix Generator // System Active</p>
+            </div>
+        </div>
+        <div class="hidden sm:block text-right cyber-font text-xs text-cyan-400/70">
+            <div>STATUS: <span class="text-green-400 animate-pulse">ONLINE</span></div>
+            <div>SECURE CONNECTION</div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT LAYOUT -->
+    <main class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start flex-grow">
+        
+        <!-- LEFT COLUMN: INPUT FORM -->
+        <section class="lg:col-span-5 bg-slate-900/40 p-6 rounded-xl border border-slate-800 backdrop-blur-md">
+            <h2 class="cyber-font text-lg font-bold text-pink-500 mb-6 uppercase tracking-wider flex items-center gap-2">
+                <span class="w-2 h-4 bg-pink-500 block"></span> Input Data Parameter
+            </h2>
+            
+            <form id="ktpForm" class="space-y-4 text-sm">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1">PROVINSI</label>
+                        <input type="text" id="provinsi" value="JAWA BARAT" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">KOTA/KABUPATEN</label>
+                        <input type="text" id="kota" value="BANDUNG" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">NIK</label>
+                    <input type="text" id="nik" value="1234567890123456" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">NAMA LENGKAP</label>
+                    <input type="text" id="nama" value="John Doe" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1">TEMPAT, TGL LAHIR</label>
+                        <input type="text" id="ttl" value="Bandung, 01-01-1990" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">JENIS KELAMIN</label>
+                        <input type="text" id="jenis_kelamin" value="Laki-laki" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="col-span-2">
+                        <label class="block text-slate-400 mb-1">ALAMAT</label>
+                        <input type="text" id="alamat" value="Jl. Contoh No. 123" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">RT/RW</label>
+                        <input type="text" id="rtrw" value="001/002" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1">KEL/DESA</label>
+                        <input type="text" id="keldesa" value="Sukajadi" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">KECAMATAN</label>
+                        <input type="text" id="kecamatan" value="Sukajadi" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">GOL. DARAH</label>
+                        <input type="text" id="gol_darah" value="O" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1">AGAMA</label>
+                        <input type="text" id="agama" value="Islam" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">STATUS PERKAWINAN</label>
+                        <input type="text" id="status" value="Belum Kawin" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1">PEKERJAAN</label>
+                        <input type="text" id="pekerjaan" value="Pegawai Swasta" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">KEWARGANEGARAAN</label>
+                        <input type="text" id="kewarganegaraan" value="WNI" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-400 mb-1">MASA BERLAKU</label>
+                        <input type="text" id="masa_berlaku" value="Seumur Hidup" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">TANGGAL TERBUAT</label>
+                        <input type="text" id="terbuat" value="01-01-2023" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-400 mb-1">PAS PHOTO (URL)</label>
+                    <input type="text" id="pas_photo" value="https://i.pinimg.com/736x/0b/9f/0a/0b9f0a92a598e6c22629004c1027d23f.jpg" class="w-full bg-slate-950 border border-slate-700 rounded px-3 py-2 text-cyan-400 focus:outline-none focus:border-cyan-400 transition">
+                </div>
+
+                <button type="button" id="generateBtn" class="btn-cyber w-full mt-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold py-3 px-4 rounded uppercase tracking-widest cyber-font border-b-4 border-cyan-700 active:scale-95">
+                    Execute Generation
+                </button>
+            </form>
+        </section>
+
+        <!-- RIGHT COLUMN: PREVIEW SCREEN -->
+        <section class="lg:col-span-7 flex flex-col items-center justify-center min-h-[400px]">
+            <div class="w-full bg-slate-900/20 p-4 mb-2 rounded border border-slate-800/80 flex justify-between items-center text-xs cyber-font text-slate-400">
+                <span>[ OUTPUT_MONITOR ]</span>
+                <span id="renderStatus" class="text-cyan-400">READY TO PROCESS</span>
+            </div>
+
+            <!-- Image Container with Neon Screen Style -->
+            <div class="w-full relative bg-slate-950 rounded-xl overflow-hidden p-4 flex items-center justify-center min-h-[350px] neon-border-cyan group">
+                <!-- Decorative Corner Lines -->
+                <div class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-pink-500"></div>
+                <div class="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-pink-500"></div>
+                <div class="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-pink-500"></div>
+                <div class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-pink-500"></div>
+
+                <!-- Main Target Image -->
+                <img id="resultImage" src="https://api.siputzx.my.id/api/canvas/ektp?provinsi=JAWA+BARAT&kota=BANDUNG&nik=1234567890123456&nama=John+Doe&ttl=Bandung%2C+01-01-1990&jenis_kelamin=Laki-laki&golongan_darah=O&alamat=Jl.+Contoh+No.+123&rt%2Frw=001%2F002&kel%2Fdesa=Sukajadi&kecamatan=Sukajadi&agama=Islam&status=Belum+Kawin&pekerjaan=Pegawai+Swasta&kewarganegaraan=WNI&masa_berlaku=Seumur+Hidup&terbuat=01-01-2023&pas_photo=https%3A%2F%2Fi.pinimg.com%2F736x%2F0b%2F9f%2F0a%2F0b9f0a92a598e6c22629004c1027d23f.jpg" 
+                     alt="e-KTP Preview" 
+                     class="max-w-full h-auto rounded shadow-2xl transition duration-500 group-hover:scale-[1.01]" />
+                
+                <!-- Loading Overlay -->
+                <div id="loading" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center hidden">
+                    <div class="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <p class="cyber-font text-pink-500 tracking-widest text-sm animate-pulse">OVERWRITING IDENTITY DATABANK...</p>
+                </div>
+            </div>
+
+            <!-- Action buttons underneath output -->
+            <div class="w-full grid grid-cols-2 gap-4 mt-4">
+                <button id="downloadBtn" class="btn-cyber bg-slate-900 border border-emerald-500 text-emerald-400 font-bold py-2 px-4 rounded text-sm uppercase cyber-font tracking-wider active:scale-95">
+                    Download Card
+                </button>
+                <button id="resetBtn" class="btn-cyber bg-slate-900 border border-pink-500 text-pink-400 font-bold py-2 px-4 rounded text-sm uppercase cyber-font tracking-wider active:scale-95">
+                    Reset Matrix
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-6xl mx-auto mt-8 pt-4 border-t border-slate-950 text-center text-xs text-slate-600 cyber-font">
+        &copy; 2026 NEO-GEN LABS // ALL RIGHTS OBSOLETE // CODENAME: SIPUTZX API INTERFACE
+    </footer>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        const generateBtn = document.getElementById('generateBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultImage = document.getElementById('resultImage');
+        const loading = document.getElementById('loading');
+        const renderStatus = document.getElementById('renderStatus');
+
+        function buildApiUrl() {
+            const baseUrl = "https://api.siputzx.my.id/api/canvas/ektp";
+            
+            // Get values from form
+            const provinsi = encodeURIComponent(document.getElementById('provinsi').value);
+            const kota = encodeURIComponent(document.getElementById('kota').value);
+            const nik = encodeURIComponent(document.getElementById('nik').value);
+            const nama = encodeURIComponent(document.getElementById('nama').value);
+            const ttl = encodeURIComponent(document.getElementById('ttl').value);
+            const jenis_kelamin = encodeURIComponent(document.getElementById('jenis_kelamin').value);
+            const gol_darah = encodeURIComponent(document.getElementById('gol_darah').value);
+            const alamat = encodeURIComponent(document.getElementById('alamat').value);
+            const rtrw = encodeURIComponent(document.getElementById('rtrw').value);
+            const keldesa = encodeURIComponent(document.getElementById('keldesa').value);
+            const kecamatan = encodeURIComponent(document.getElementById('kecamatan').value);
+            const agama = encodeURIComponent(document.getElementById('agama').value);
+            const status = encodeURIComponent(document.getElementById('status').value);
+            const pekerjaan = encodeURIComponent(document.getElementById('pekerjaan').value);
+            const kewarganegaraan = encodeURIComponent(document.getElementById('kewarganegaraan').value);
+            const masa_berlaku = encodeURIComponent(document.getElementById('masa_berlaku').value);
+            const terbuat = encodeURIComponent(document.getElementById('terbuat').value);
+            const pas_photo = encodeURIComponent(document.getElementById('pas_photo').value);
+
+            // Construct full query string
+            return `${baseUrl}?provinsi=${provinsi}&kota=${kota}&nik=${nik}&nama=${nama}&ttl=${ttl}&jenis_kelamin=${jenis_kelamin}&golongan_darah=${gol_darah}&alamat=${alamat}&rt%2Frw=${rtrw}&kel%2Fdesa=${keldesa}&kecamatan=${kecamatan}&agama=${agama}&status=${status}&pekerjaan=${pekerjaan}&kewarganegaraan=${kewarganegaraan}&masa_berlaku=${masa_berlaku}&terbuat=${terbuat}&pas_photo=${pas_photo}`;
+        }
+
+        generateBtn.addEventListener('click', () => {
+            loading.classList.remove('hidden');
+            renderStatus.innerText = "PROCESSING DATA...";
+            renderStatus.className = "text-pink-500 animate-pulse";
+
+            const finalUrl = buildApiUrl();
+
+            // Set source image
+            resultImage.src = finalUrl;
+        });
+
+        // Event when image finishes loading
+        resultImage.addEventListener('load', () => {
+            loading.classList.add('hidden');
+            renderStatus.innerText = "RENDER COMPLETE // SECURE";
+            renderStatus.className = "text-emerald-400";
+        });
+
+        // Event if image fails to load
+        resultImage.addEventListener('error', () => {
+            loading.classList.add('hidden');
+            renderStatus.innerText = "NETWORK ERROR // FAILED";
+            renderStatus.className = "text-red-500";
+            alert("Gagal memuat data gambar dari API. Periksa kembali URL pas foto atau parameter Anda.");
+        });
+
+        // Download Action (opens image in new tab to save)
+        downloadBtn.addEventListener('click', () => {
+            window.open(resultImage.src, '_blank');
+        });
+
+        // Reset Action
+        resetBtn.addEventListener('click', () => {
+            document.getElementById('ktpForm').reset();
+            renderStatus.innerText = "SYSTEM RESET";
+            renderStatus.className = "text-yellow-500";
+        });
+    </script>
+</body>
+</html>
